@@ -81,7 +81,7 @@ version = "2.11.0+0"
 deps = ["LinearAlgebra", "PrecompileTools", "PyCall", "Requires", "SpecialFunctions"]
 path = "/home/runner/work/FEniCS.jl/FEniCS.jl"
 uuid = "186dfeec-b415-5c13-8e76-5fbf19f56f9b"
-version = "1.5.0"
+version = "1.5.1"
 
 [[deps.FileWatching]]
 uuid = "7b1f6079-737a-58dc-b8bc-7a2ca5c1b5ee"
@@ -135,10 +135,10 @@ version = "1.8.0"
 
 [[deps.JSON]]
 deps = ["Dates", "Logging", "Parsers", "PrecompileTools", "StructUtils", "UUIDs", "Unicode"]
-git-tree-sha1 = "06d90f699285d055e34f0b014636a75a17ff2252"
+git-tree-sha1 = "4cd7f6d1d468bbc41941a25015962e4d6a7f0442"
 registries = "General"
 uuid = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
-version = "1.13.4"
+version = "1.14.0"
 
     [deps.JSON.extensions]
     JSONArrowExt = ["ArrowTypes"]
@@ -197,10 +197,10 @@ version = "1.11.0"
 
 [[deps.Libiconv_jll]]
 deps = ["Artifacts", "LazyJLLWrappers", "Libdl"]
-git-tree-sha1 = "7b395350a0ba7cf31fd533af9f59ebc8eb144e08"
+git-tree-sha1 = "a31ee5d986bf94461853b5b06edffa2b3c1ac9a3"
 registries = "General"
 uuid = "94ce4f54-9a6c-5748-9c1c-f9c7231a4531"
-version = "1.18.1"
+version = "1.18.2"
 
 [[deps.LinearAlgebra]]
 deps = ["Libdl", "OpenBLAS_jll", "libblastrampoline_jll"]
