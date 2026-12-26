@@ -78,10 +78,10 @@ uuid = "2e619515-83b5-522b-bb60-26c02a35a201"
 version = "2.11.0+0"
 
 [[deps.FEniCS]]
-deps = ["LinearAlgebra", "PrecompileTools", "PyCall", "Requires", "SpecialFunctions"]
+deps = ["LinearAlgebra", "PyCall", "Requires", "SpecialFunctions"]
 path = "/home/runner/work/FEniCS.jl/FEniCS.jl"
 uuid = "186dfeec-b415-5c13-8e76-5fbf19f56f9b"
-version = "1.5.1"
+version = "1.5.2"
 
 [[deps.FileWatching]]
 uuid = "7b1f6079-737a-58dc-b8bc-7a2ca5c1b5ee"
