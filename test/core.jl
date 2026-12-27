@@ -62,3 +62,36 @@ end
     @test (u.n_boundary_nodes == 8)
     @test (u.node_vals == [1, 1, 1, 1, 0, 1, 1, 1, 1])
 end
+
+@testset "Boundary vertex identities" begin
+    function embedded_interval(points, edges)
+        backend = FEniCS.fenics
+        mesh = backend.Mesh()
+        editor = backend.MeshEditor()
+        editor.open(mesh, "interval", 1, 2)
+        editor.init_vertices(length(points))
+        editor.init_cells(length(edges))
+        for (i, point) in enumerate(points)
+            editor.add_vertex(i - 1, collect(point))
+        end
+        for (i, edge) in enumerate(edges)
+            editor.add_cell(i - 1, collect(edge))
+        end
+        editor.close()
+        return Mesh(mesh)
+    end
+
+    path = embedded_interval(
+        [(0.0, 0.0), (1.0, 0.0), (0.0, 0.0), (2.0, 0.0)], [(0, 1), (1, 2), (2, 3)]
+    )
+    u = feMesh(path, (x, y) -> x + 1)
+    @test u.node_vals == [1.0, 0.0, 0.0, 3.0]
+    @test u.internal_nodes == [0, 1, 2, 0]
+
+    loop = embedded_interval([(0.0, 0.0), (1.0, 0.0), (0.0, 1.0)], [(0, 1), (1, 2), (2, 0)])
+    u = feMesh(loop, (x, y) -> error("no boundary vertices"))
+    @test u.n_boundary_nodes == 0
+    @test u.internal_nodes == [1, 2, 3]
+    @test u.node_vals == zeros(3)
+    @test_throws BoundsError feMesh(UnitIntervalMesh(2), (x, y) -> x + y)
+end

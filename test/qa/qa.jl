@@ -26,3 +26,7 @@ run_qa(
         all_qualified_accesses_are_public = (; ignore = (:getdoc,)),
     ),
 )
+
+JET.@test_opt target_modules = (FEniCS,) FEniCS.find_node_number(
+    3, UInt[0, 2], zeros(3, 2), +, zeros(3)
+)
