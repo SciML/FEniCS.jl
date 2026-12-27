@@ -301,9 +301,7 @@ function get_array(form::Expression)
 end
 
 function get_array(solution::FeFunction)
-    generic_vector = vector(solution)
-    instantiated_vector = fenics.Vector(generic_vector)
-    return instantiated_vector.gather_on_zero()
+    return vector(solution).gather_on_zero()
 end
 function get_array(assembled_form::Matrix)
     return array(assembled_form)
