@@ -3,7 +3,8 @@ Creates a type which incorporates the mesh attributes alongside the necessary va
 to solve finite element problems. It works by taking in a FEniCS mesh, working out
 the necessary values, and then creating an ordering of the internal/boundary nodes
 and applying the DirichletBC (via a function) to the respective nodes.
-The boundary function receives the first two coordinate components.
+The boundary function receives the first two coordinate components, with a zero
+second component for a mesh with only one coordinate column.
 """
 mutable struct feMesh
     n_nodes::Int
@@ -59,7 +60,8 @@ function find_node_number(
 
     for i in 1:n_nodes
         if is_boundary[i]
-            node_vals[i] = boundaryCondition(nodes[i, 1], nodes[i, 2])
+            y = size(nodes, 2) == 1 ? zero(eltype(nodes)) : nodes[i, 2]
+            node_vals[i] = boundaryCondition(nodes[i, 1], y)
         else
             count_int += 1
             internal_nodes[i] = count_int

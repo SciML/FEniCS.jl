@@ -93,5 +93,18 @@ end
     @test u.n_boundary_nodes == 0
     @test u.internal_nodes == [1, 2, 3]
     @test u.node_vals == zeros(3)
-    @test_throws BoundsError feMesh(UnitIntervalMesh(2), (x, y) -> x + y)
+
+    endpoints = Float64[]
+    second_coordinates = Float64[]
+    function record_boundary(x, y)
+        push!(endpoints, x)
+        push!(second_coordinates, y)
+        return 1 + 2x
+    end
+    u = feMesh(UnitIntervalMesh(2), record_boundary)
+    @test endpoints == [0.0, 1.0]
+    @test second_coordinates == [0.0, 0.0]
+    @test u.node_vals == [1.0, 0.0, 3.0]
+    @test u.internal_nodes == [0, 1, 0]
+    @test u.n_boundary_nodes == 2
 end
