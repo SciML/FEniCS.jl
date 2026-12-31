@@ -16,7 +16,7 @@ concurrency:
 jobs:
   downgrade:
     name: Downgrade Tests - Core
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     container: cmhyett/julia-fenics:latest
     steps:
       - uses: actions/checkout@v7
@@ -66,10 +66,11 @@ jobs:
 
       - name: Align action path inside container
         run: |
-          mkdir -p /home/runner/work
-          if [ ! -e /home/runner/work/_actions ]; then
-              ln -s /__w/_actions /home/runner/work/_actions
-          fi
+          # The work directory is `work` on GitHub-hosted runners and `_work` on self-hosted ones.
+          for work in /home/runner/work /home/runner/_work; do
+              mkdir -p "$work"
+              [ -e "$work/_actions" ] || ln -s /__w/_actions "$work/_actions"
+          done
 
       - uses: julia-actions/julia-downgrade-compat@v2
         with:
