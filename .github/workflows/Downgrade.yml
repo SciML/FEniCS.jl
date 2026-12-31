@@ -16,7 +16,7 @@ concurrency:
 jobs:
   downgrade:
     name: Downgrade Tests - Core
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     container: cmhyett/julia-fenics:latest
     steps:
       - uses: actions/checkout@v7
